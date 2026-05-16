@@ -1,17 +1,15 @@
-# Post_CRUD_App
+# Post CRUD App
 
-A new Flutter project for managing posts with CRUD operations.
+Flutter application designed to demonstrate essential CRUD operations using state management and RESTful API integration. The app connects to the publicly available JSONPlaceholder API to simulate interacting with a live web server database
 
-## Getting Started
+## Technical Architecture
 
-This project is a starting point for a Flutter application.
+The project is built on a structured architecture that isolates data models, network logic, state management and the UI
 
-A few resources to get you started if this is your first Flutter project:
+- Data Layer (Models): The data layer utilizes a structured Post model that maps raw incoming JSON strings into a typed Dart objects and serializes local data back into JSON 
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Network Layer (Services): External communication is isolated within a dedicated ApiService that uses the http package to execute asynchronous GET, POST, PUT and DELETE network requests based on status code outputs
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- State Management Layer (Providers): Application state changes are controlled by a PostProvider class that extends ChangeNotifier to hold local data in memory, manage async execution flows and show reactive update alerts to the UI
+
+- Presentation Layer (UI Screens): The presentation layer uses a two screen layout consisting of a main scrollable lists and a dynamic validated input form that handles both entry creation and record updates
