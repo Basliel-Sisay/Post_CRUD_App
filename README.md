@@ -13,3 +13,29 @@ The project is built on a structured architecture that isolates data models, net
 - State Management Layer (Providers): Application state changes are controlled by a PostProvider class that extends ChangeNotifier to hold local data in memory, manage async execution flows and show reactive update alerts to the UI
 
 - Presentation Layer (UI Screens): The presentation layer uses a two screen layout consisting of a main scrollable lists and a dynamic validated input form that handles both entry creation and record updates
+
+## Output
+
+### 1. Test one(Creation)
+
+![](https://i.ibb.co/GQdcrjw0/Screenshot-2026-05-17-085644.png)
+
+### 2. Test two multiple Creation with Read Operation
+
+![](https://i.ibb.co/SXvVzNxD/Screenshot-2026-05-17-085841.png)
+
+### 3. Creation Test before Updating and deleting
+
+![](https://i.ibb.co/7NNg7L4b/Screenshot-2026-05-17-084714.png)
+
+### 4. Updating the latest post UI
+
+![](https://i.ibb.co/spPn31Dr/Screenshot-2026-05-17-084833.png)
+
+### 5. Updated post with new content
+
+![](https://i.ibb.co/ksLCP8jp/Screenshot-2026-05-17-093504.png)
+
+### 6. Delete Operation on the latest post
+
+![](https://i.ibb.co/SXvVzNxD/Screenshot-2026-05-17-085841.png)
