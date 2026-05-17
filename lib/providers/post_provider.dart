@@ -13,11 +13,17 @@ class PostProvider extends ChangeNotifier{
   bool get isLoading => _isLoading;
   String get errorMessage => _errorMessage;
 
+
   Future<void> getPosts() async{
     _isLoading = true;
     _errorMessage = '';
     notifyListeners();
+    try{
     _posts = await _apiService.fetchPosts();
+    }
+    catch(e){
+      _errorMessage = e.toString();
+    }
     _isLoading = false;
     notifyListeners();
   }
@@ -45,6 +51,21 @@ class PostProvider extends ChangeNotifier{
     _isLoading = true;
     notifyListeners();
 
+    if(post.id == 101){
+      int index = _posts.indexWhere((editId) => editId.id == post.id);
+      if(index != -1){
+        _posts[index] = post;
+        _isLoading = false;
+        notifyListeners();
+        return true;
+      }
+      else{
+        _isLoading = false;
+        notifyListeners();
+        return false;
+      }
+    }
+    else{
     Post updatedPost = await _apiService.updatePost(post);
     int index = _posts.indexWhere((editId) => editId.id == post.id);
     if (index != -1){
@@ -58,14 +79,20 @@ class PostProvider extends ChangeNotifier{
       return false;
     }
   }
+}
 
   Future<bool> removePost(int id) async{
+    try{
     bool delete = await _apiService.deletePost(id);
     if (delete == true){
       _posts.removeWhere((post) => post.id == id);
       notifyListeners();
       return true;
     } else{
+      return false;
+    }
+    }
+    catch(e){
       return false;
     }
   }
