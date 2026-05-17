@@ -81,11 +81,25 @@ class PostProvider extends ChangeNotifier{
   }
 }
 
-  Future<bool> removePost(int id) async{
-    try{
-    bool delete = await _apiService.deletePost(id);
-    if (delete == true){
-      _posts.removeWhere((post) => post.id == id);
+  Future<bool> removePost(Post delete) async{
+    if(delete.id == 101){
+      _posts.removeWhere((posted){
+        if(posted.id == delete.id && posted.title == delete.title){
+          return true;
+        }
+        else{
+          return false;
+        }
+      });
+      notifyListeners();
+      return true;
+    }
+    else{
+      bool deleted = await _apiService.deletePost(delete.id!);
+       try{
+    
+    if (deleted == true){
+      _posts.removeWhere((post) => post.id == delete.id);
       notifyListeners();
       return true;
     } else{
@@ -95,5 +109,7 @@ class PostProvider extends ChangeNotifier{
     catch(e){
       return false;
     }
+    }
+   
   }
 }

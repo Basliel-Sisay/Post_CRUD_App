@@ -111,7 +111,7 @@ class _HomeScreenState extends State<HomeScreen>{
                                 ),
                               ),
                               onPressed: () async{
-                                bool success = await postProvider.removePost(post.id!);
+                                bool success = await postProvider.removePost(post);
                                 if (success == true){
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(content: Text('Your Post is deleted successfully')),
